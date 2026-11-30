@@ -35,11 +35,11 @@ default-groups = ["dev"]
 dev = [
   "fastapi[standard]==0.141.1",
   "ruff==0.15.5",
-  "pyyaml==6.0.3",
+  "pyyaml==6.0.4",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
   "pytest-asyncio==1.5.0",
-  "faker==40.54.0",
+  "faker==40.63.0",
   "httpx==0.28.1",
   "requests-mock==1.12.1",
   "mypy>=1.18.2",
