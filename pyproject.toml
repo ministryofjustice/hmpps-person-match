@@ -13,7 +13,7 @@ dependencies = [
   "azure-monitor-opentelemetry==1.8.9",
   "fastapi==0.141.1",
   "uvicorn==0.54.0",
-  "cachetools==8.0.0",
+  "cachetools==8.0.2",
   "pyjwt==2.15.0",
   "cryptography==50.0.2",
   "alembic==1.20.1",
@@ -24,7 +24,7 @@ dependencies = [
   "h11==0.16.0",
   "types-cachetools==7.0.0.20260713",
   "types-requests==2.33.0.20261030",
-  "joserfc==1.7.7",
+  "joserfc==1.8.0",
 ]
 
 [tool.uv]
@@ -35,11 +35,11 @@ default-groups = ["dev"]
 dev = [
   "fastapi[standard]==0.141.1",
   "ruff==0.15.5",
-  "pyyaml==6.0.3",
+  "pyyaml==6.0.4",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
-  "pytest-asyncio==1.4.1.post1",
-  "faker==40.54.0",
+  "pytest-asyncio==1.5.0",
+  "faker==40.63.0",
   "httpx==0.28.1",
   "requests-mock==1.12.1",
   "mypy>=1.18.2",
