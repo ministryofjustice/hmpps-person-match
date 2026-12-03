@@ -44,6 +44,12 @@ blocking_rules_tight = [
 # once we have investigated options
 blocking_rules_looser = [
     *blocking_rules_tight,
+    block_on("last_name_std", "date_of_birth"),
+    block_on("name_1_std", "date_of_birth"),
+    block_on("first_and_last_name_std", "postcode_outcode_first"),
+    block_on("first_and_last_name_std", "date_part('day', date_of_birth)"),
+    block_on("first_and_last_name_std", "date_part('year', date_of_birth)"),
+    And(block_on("last_name_std"), POSTCODE_INTERSECT),
 ]
 
 
