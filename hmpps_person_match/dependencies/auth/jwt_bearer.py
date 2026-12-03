@@ -1,8 +1,9 @@
 import logging
 
 import jwt
-from fastapi import HTTPException, Request
+from fastapi import HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from starlette.requests import HTTPConnection
 
 from hmpps_person_match.dependencies.auth.jwks import JWKS
 from hmpps_person_match.domain.constants.error_messages import ErrorMessages
@@ -22,7 +23,7 @@ class JWTBearer(HTTPBearer):
         self.required_roles = required_roles
         self.logger = logging.getLogger("hmpps-person-match-logger")
 
-    async def __call__(self, request: Request) -> None:
+    async def __call__(self, request: HTTPConnection) -> None:
         """
         Class initialization function
         Verify provided auth token is valid
