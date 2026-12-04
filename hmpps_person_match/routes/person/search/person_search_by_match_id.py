@@ -35,16 +35,12 @@ async def get_person_search_by_match_id(
     """
     Person search GET request handler
     Returns a list of scored candidates against the provided record match identifier.
-
-    Uses a looser set of blocking rules than /person/score/{match_id}, so as
-    to return a larger set of scored candidates.
     """
     if await score.match_record_exists(match_id, session):
         scored_candidates: list[PersonScore] = await score.get_scored_candidates(
             match_id,
             url.pg_database_url,
             session,
-            "looser",
         )
         logger.info(
             TelemetryEvents.PERSON_SEARCH_BY_MATCH_ID,

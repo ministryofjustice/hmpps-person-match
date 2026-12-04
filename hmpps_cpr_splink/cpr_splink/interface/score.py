@@ -123,12 +123,16 @@ async def get_best_match(
     source_system: str,
     pg_db_url: URL,
     connection_pg: AsyncSession,
+    blocking_rule_set: BlockingRuleSetName,
 ) -> PersonBestMatch:
     """
     Finds the best matching record by source system to the supplied record and returns its status
     """
     with duckdb_connected_to_postgres(pg_db_url) as connection_duckdb:
-        candidate_records = await candidate_search(primary_record_id, connection_pg)
+        candidate_records = await candidate_search(
+            primary_record_id,
+            connection_pg,
+            blocking_rule_set=blocking_rule_set)
 
         if not candidate_records:
             return PersonBestMatch(match_status="NO_MATCH")
