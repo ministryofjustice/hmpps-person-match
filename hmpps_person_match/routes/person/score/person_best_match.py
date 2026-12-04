@@ -31,7 +31,7 @@ async def get_person_best_match(
     Person best match GET request handler
     Takes a matchId and a source system
     Returns MATCH,NO_MATCH or POSSIBLE_MATCH if there is a matching record
-    in the suppleid source system
+    in the supplied source system
     """
     if await score.match_record_exists(match_id, session):
         match: PersonBestMatch = await score.get_best_match(
@@ -39,6 +39,7 @@ async def get_person_best_match(
             source_system,
             url.pg_database_url,
             session,
+            "looser"
         )
 
         return match
