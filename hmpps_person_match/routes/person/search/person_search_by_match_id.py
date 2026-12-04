@@ -40,7 +40,7 @@ async def get_person_search_by_match_id(
         scored_candidates: list[PersonScore] = await score.get_scored_candidates(
             match_id,
             url.pg_database_url,
-            session
+            session,
         )
         logger.info(
             TelemetryEvents.PERSON_SEARCH_BY_MATCH_ID,

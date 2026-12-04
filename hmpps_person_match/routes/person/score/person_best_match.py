@@ -39,7 +39,7 @@ async def get_person_best_match(
             source_system,
             url.pg_database_url,
             session,
-            "looser"
+            "looser",
         )
 
         return match
