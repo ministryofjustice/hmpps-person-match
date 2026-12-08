@@ -13,7 +13,7 @@ dependencies = [
   "azure-monitor-opentelemetry==1.8.12",
   "fastapi==0.165.0",
   "uvicorn==0.55.0",
-  "cachetools==8.0.3",
+  "cachetools==8.0.4",
   "pyjwt==2.15.0",
   "cryptography==50.0.2",
   "alembic==1.20.1",
@@ -40,7 +40,7 @@ dev = [
   "pytest-cov==7.1.0",
   "pytest-asyncio==1.5.0",
   "faker==40.63.0",
-  "httpx==0.28.1",
+  "httpx==0.29.0",
   "requests-mock==1.12.1",
   "mypy>=1.18.2",
 ]
