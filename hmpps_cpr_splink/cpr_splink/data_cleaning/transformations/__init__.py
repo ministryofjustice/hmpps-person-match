@@ -25,24 +25,26 @@ REGEXP_MATCHES_POSTCODE = ChainableTransformation(
 
 # TODO: template this pattern:
 LIST_TRANSFORM_REMOVE_ALL_SPACES = ChainableTransformation(
-    f"LIST_TRANSFORM(x -> x.{REGEX_REPLACE_ALL_SPACES})",
+    f"LIST_TRANSFORM(lambda x: x.{REGEX_REPLACE_ALL_SPACES})",
     # REGEX_REPLACE_ALL_SPACES.description + " in each array element"
 )
 
 
 UPPER = ChainableTransformation("UPPER()")
-LIST_TRANSFORM_UPPER = ChainableTransformation("LIST_TRANSFORM(x -> x.UPPER())")
+LIST_TRANSFORM_UPPER = ChainableTransformation("LIST_TRANSFORM(lambda x: x.UPPER())")
 
 REGEXP_MATCHES_EMAIL = ChainableTransformation(r"REGEXP_MATCHES('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')")
-LIST_FILTER_REGEXP_MATCHES_EMAIL = ChainableTransformation(f"LIST_FILTER(x -> x.{REGEXP_MATCHES_EMAIL})")
+LIST_FILTER_REGEXP_MATCHES_EMAIL = ChainableTransformation(f"LIST_FILTER(lambda x: x.{REGEXP_MATCHES_EMAIL})")
 
-LIST_FILTER_REGEXP_MATCHES_POSTCODE = ChainableTransformation(f"LIST_FILTER(x -> x.{REGEXP_MATCHES_POSTCODE})")
+LIST_FILTER_REGEXP_MATCHES_POSTCODE = ChainableTransformation(f"LIST_FILTER(lambda x: x.{REGEXP_MATCHES_POSTCODE})")
 
-TRIM_AND_NULLIF_IF_EMPTY = ChainableTransformation("TRIM().NULLIF('')")
+TRIM_AND_NULLIF_IF_EMPTY \
+    = ChainableTransformation("TRIM().NULLIF('')")
 
-LIST_TRANSFORM_TRIM_AND_NULLIF_IF_EMPTY = ChainableTransformation(f"LIST_TRANSFORM(x -> x.{TRIM_AND_NULLIF_IF_EMPTY})")
+LIST_TRANSFORM_TRIM_AND_NULLIF_IF_EMPTY \
+    = ChainableTransformation(f"LIST_TRANSFORM(lambda x: x.{TRIM_AND_NULLIF_IF_EMPTY})")
 
-LIST_FILTER_NULLS = ChainableTransformation("LIST_FILTER(x -> x IS NOT NULL)")
+LIST_FILTER_NULLS = ChainableTransformation("LIST_FILTER(lambda x: x IS NOT NULL)")
 
 ZERO_LENGTH_ARRAY_TO_NULL = ChainableTransformation("NULLIF(ARRAY[])")
 
@@ -75,7 +77,7 @@ LIST_FILTER_PROBLEM_CROS = FilterByStringValues("000000/00Z")
 LIST_FILTER_PROBLEM_POSTCODES = FilterByStringValues("NF11NF", "NF11FA")
 
 LIST_FILTER_EXCLUDE_1ST_JAN_DATES = ChainableTransformation(
-    "LIST_FILTER(x -> CAST(x AS VARCHAR).SUBSTR(6, 5) != '01-01')",
+    "LIST_FILTER(lambda x: CAST(x AS VARCHAR).SUBSTR(6, 5) != '01-01')",
 )
 
 NAME_CLEANING_REPLACEMENTS = [
@@ -102,9 +104,9 @@ NAME_CLEANING = ChainableTransformation(f"""
 .{REGEX_REPLACE_NOT_ENTERED}
 """)
 
-LIST_TRANSFORM_NAME_CLEANING = ChainableTransformation(f"LIST_TRANSFORM(x -> x.{NAME_CLEANING})")
+LIST_TRANSFORM_NAME_CLEANING = ChainableTransformation(f"LIST_TRANSFORM(lambda x: x.{NAME_CLEANING})")
 
-LIST_TRANSFORM_TO_OUTCODE_ONLY = ChainableTransformation("LIST_TRANSFORM(x -> SUBSTR(x, 1, LENGTH(x) - 3))")
+LIST_TRANSFORM_TO_OUTCODE_ONLY = ChainableTransformation("LIST_TRANSFORM(lambda x: SUBSTR(x, 1, LENGTH(x) - 3))")
 
 CONCAT_WS_FIRST_MIDDLE_LAST_NAME = NonChainableTransformation("CONCAT_WS(' ', first_name, middle_names, last_name)")
 

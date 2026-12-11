@@ -150,19 +150,19 @@
                     "is_null_level": true
                 },
                 {
-                    "sql_condition": "\n    list_reduce(\n        list_prepend(\n            1.0,\n            list_transform(\n                postcode_arr_with_freq_l,\n                x -> CASE\n                        WHEN array_contains(\n                            list_transform(postcode_arr_with_freq_r, y -> y.value),\n                            x.value\n                        )\n                        THEN x.rel_freq\n                        ELSE 1.0\n                    END\n            )\n        ),\n        (p, q) -> p * q\n    ) < 0.00001",
+                    "sql_condition": "\n    list_reduce(\n        list_prepend(\n            1.0,\n            list_transform(\n                postcode_arr_with_freq_l,\n                lambda x: CASE\n                        WHEN array_contains(\n                            list_transform(postcode_arr_with_freq_r, lambda y: y.value),\n                            x.value\n                        )\n                        THEN x.rel_freq\n                        ELSE 1.0\n                    END\n            )\n        ),\n        lambda p, q: p * q\n    ) < 0.00001",
                     "label_for_charts": "tf arr mul < 0.00001",
                     "m_probability": 0.6530514212604018,
                     "u_probability": 1.916780772186791e-05
                 },
                 {
-                    "sql_condition": "\n    list_reduce(\n        list_prepend(\n            1.0,\n            list_transform(\n                postcode_arr_with_freq_l,\n                x -> CASE\n                        WHEN array_contains(\n                            list_transform(postcode_arr_with_freq_r, y -> y.value),\n                            x.value\n                        )\n                        THEN x.rel_freq\n                        ELSE 1.0\n                    END\n            )\n        ),\n        (p, q) -> p * q\n    ) < 0.0001",
+                    "sql_condition": "\n    list_reduce(\n        list_prepend(\n            1.0,\n            list_transform(\n                postcode_arr_with_freq_l,\n                lambda x: CASE\n                        WHEN array_contains(\n                            list_transform(postcode_arr_with_freq_r, lambda y: y.value),\n                            x.value\n                        )\n                        THEN x.rel_freq\n                        ELSE 1.0\n                    END\n            )\n        ),\n        lambda p, q: p * q\n    ) < 0.0001",
                     "label_for_charts": "tf arr mul < 0.0001",
                     "m_probability": 0.04047911150252939,
                     "u_probability": 9.70967030841373e-06
                 },
                 {
-                    "sql_condition": "\n    list_reduce(\n        list_prepend(\n            1.0,\n            list_transform(\n                postcode_arr_with_freq_l,\n                x -> CASE\n                        WHEN array_contains(\n                            list_transform(postcode_arr_with_freq_r, y -> y.value),\n                            x.value\n                        )\n                        THEN x.rel_freq\n                        ELSE 1.0\n                    END\n            )\n        ),\n        (p, q) -> p * q\n    ) < 0.001",
+                    "sql_condition": "\n    list_reduce(\n        list_prepend(\n            1.0,\n            list_transform(\n                postcode_arr_with_freq_l,\n                lambda x: CASE\n                        WHEN array_contains(\n                            list_transform(postcode_arr_with_freq_r, lambda y: y.value),\n                            x.value\n                        )\n                        THEN x.rel_freq\n                        ELSE 1.0\n                    END\n            )\n        ),\n        lambda p, q: p * q\n    ) < 0.001",
                     "label_for_charts": "tf arr mul < 0.001",
                     "m_probability": 0.01468158219941504,
                     "u_probability": 0.00010470776311967955

@@ -4,9 +4,9 @@ version = "0.1.0"
 description = ""
 authors = []
 
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
-  "duckdb==1.5.6",
+  "duckdb==2.0.1",
   "splink==5.0.0",
   "psycopg2-binary==2.9.13",
   "pytz==2026.6",
@@ -34,7 +34,7 @@ default-groups = ["dev"]
 [dependency-groups]
 dev = [
   "fastapi[standard]==0.165.0",
-  "ruff==0.15.5",
+  "ruff==0.17.6",
   "pyyaml==6.0.4",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",

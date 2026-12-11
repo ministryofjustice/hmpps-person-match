@@ -58,7 +58,7 @@ def insert_data_into_duckdb(
         SELECT *,
         list_transform(
             list_zip(postcode_arr_repacked, postcode_freq_arr),
-            pc -> struct_pack(value := pc[1], rel_freq := pc[2])
+            lambda pc: struct_pack(value := pc[1], rel_freq := pc[2])
         ) AS postcode_arr_with_freq
         FROM {base_table_name}
     """  # noqa: S608

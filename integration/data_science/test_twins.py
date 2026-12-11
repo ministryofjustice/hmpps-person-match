@@ -246,7 +246,7 @@ class TestTwinDetection(IntegrationTestBase):
         ["differing_fields", "expected_flagged_as_twins"],
         _TWIN_PARAMETERS,
     )
-    async def test_twins_scenarios_is_cluster_valid(  # noqa: PLR0913
+    async def test_twins_scenarios_is_cluster_valid(  # noqa: PLR0913, PLR0917
         self,
         differing_fields: list[dict[str, dict]],
         expected_flagged_as_twins: bool,

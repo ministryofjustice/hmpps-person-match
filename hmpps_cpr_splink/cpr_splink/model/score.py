@@ -45,12 +45,12 @@ def _all_aliases_satisfy_condition(boolean_condition: str) -> str:
             list_transform(
                 list_transform(
                     forename_std_arr_l,
-                    alias_l -> list_transform(
+                    lambda alias_l: list_transform(
                         forename_std_arr_r,
-                        alias_r -> {boolean_condition}
+                        lambda alias_r: {boolean_condition}
                     )
                 ),
-                is_dissimilar_arr -> list_aggregate(is_dissimilar_arr, 'bool_and')
+                lambda is_dissimilar_arr: list_aggregate(is_dissimilar_arr, 'bool_and')
             ),
             'bool_and'
         )

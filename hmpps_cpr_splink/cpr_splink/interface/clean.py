@@ -24,12 +24,12 @@ def clean_person_for_search(person: Person, internal_match_id: str) -> CleanedRe
     search_person = person.model_copy(update={"match_id": internal_match_id})
     with duckdb.connect(":memory:") as connection_duckdb:
         cleaned = _clean_records(PersonBatch(records=[search_person]), connection_duckdb)
-        row = cleaned.fetchone()
+        rows = cleaned.limit(1).fetchall()
         columns = [description[0] for description in cleaned.description]
 
-    if row is None:
+    if not rows:
         raise ValueError("Person cleaning produced no records")
-    return dict(zip(columns, row, strict=True))
+    return dict(zip(columns, rows[0], strict=True))
 
 
 async def clean_and_insert(records: PersonBatch, connection_pg: AsyncSession) -> None:
