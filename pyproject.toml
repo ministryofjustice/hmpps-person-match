@@ -15,7 +15,7 @@ dependencies = [
   "uvicorn==0.55.0",
   "cachetools==8.0.5",
   "pyjwt==2.15.0",
-  "cryptography==50.0.2",
+  "cryptography==51.0.1",
   "alembic==1.20.1",
   "asyncpg==0.32.0",
   "greenlet==3.5.6",
