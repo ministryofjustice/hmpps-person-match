@@ -12,6 +12,7 @@ generic-service:
 
   postgresDatabaseRestore:
     enabled: true
+    postgresToolsTag: "sha-4c9a64f"
     namespace_secrets:
       hmpps-person-match-rds-instance-output:
         DB_NAME: "database_name"
